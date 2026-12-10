@@ -55,7 +55,7 @@ def read_e57(filepath):
         import pye57
     except ImportError:
         raise ValueError(
-            "pye57 is not installed — run: pip install pye57\n"
+            "pye57 is not installed — run: uv sync\n"
             "Or convert your .e57 to .ply first (use CloudCompare, free)."
         )
     e57  = pye57.E57(filepath)

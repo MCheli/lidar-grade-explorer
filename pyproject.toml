@@ -1,0 +1,23 @@
+[project]
+name = "lidar-grade-explorer"
+version = "0.1.0"
+description = "Local Flask app that turns a LiDAR scan into grade, cut/fill and retaining-wall estimates for a flat pad"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+# Pinned to the versions that resolved from the old requirements.txt ranges
+# (floors there cleared known CVEs). Dependabot proposes upgrades.
+dependencies = [
+    "flask==3.1.3",
+    "werkzeug==3.1.9",
+    "plyfile==1.1.5",
+    "numpy==2.5.5",
+    "pandas==3.1.2",
+    "scipy==1.18.1",
+    "pillow==13.0.0",
+    "pye57==0.4.19",
+]
+
+[tool.uv]
+# A local app run from the repo, not a package to build or publish.
+package = false

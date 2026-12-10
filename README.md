@@ -22,11 +22,13 @@ A tool for homeowners and DIY builders who want to know what a flat pad — park
 
 ## Running locally
 
+Needs [uv](https://docs.astral.sh/uv/getting-started/installation/) (`brew install uv` on macOS). Then:
+
 ```bash
-./run.sh
+./run.sh          # or: uv run app.py
 ```
 
-Opens at **http://localhost:5050**. First run builds a Python venv (~2 minutes) with `plyfile`, `pye57`, `flask`, `numpy`, `pandas`, `scipy`, and `Pillow`. Subsequent runs start in seconds.
+Opens at **http://localhost:5050**. On first run uv fetches the pinned Python (3.13, from `.python-version`) and installs the locked dependencies (`uv.lock`: `plyfile`, `pye57`, `flask`, `numpy`, `pandas`, `scipy`, `Pillow`) into `.venv`; later runs start in seconds. Dependencies live in `pyproject.toml`; `uv lock --upgrade-package <name>` moves one forward.
 
 Then drop a `.ply` or `.e57` file onto the page.
 
