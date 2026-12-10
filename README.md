@@ -1,6 +1,6 @@
 # LiDAR Grade Explorer
 
-A browser-based tool for analyzing ground elevation from LiDAR point cloud scans and planning the earthwork needed to build a flat pad — parking area, patio, building foundation, carport — on a sloped site. Upload a `.ply` or `.e57` scan, draw a rectangle over the intended pad, and the app computes cut/fill volumes, retaining wall requirements, and a before/after 3D visualization of the finished grade.
+A tool for homeowners and DIY builders who want to know what a flat pad — parking area, patio, building foundation, carport — on a sloped site will take before calling a contractor. It reads a LiDAR point cloud scan (an iPhone scan is enough), lets you draw a rectangle over the intended pad, and works out cut/fill volumes, retaining wall requirements, and a before/after 3D view of the finished grade. It runs on your own machine: a small Flask server processes the scan and the interface opens in your browser. It isn't hosted anywhere.
 
 ![LiDAR Grade Explorer screenshot](docs/screenshot.png)
 
@@ -44,7 +44,7 @@ By default the server listens on `127.0.0.1` only, with the Flask debugger off. 
 - **Backend:** Flask serving a single JSON endpoint per scan — no database, no session state
 - **Point cloud processing:** `plyfile` + `pye57` for reading; pure-NumPy voxel downsampling and pandas groupby for building the 2D elevation grid (no `open3d` dependency — keeps install lightweight and portable)
 - **Frontend:** Vanilla JS in a single `static/index.html` file, rendered with inline CSS. No React, no bundler, no TypeScript.
-- **3D:** Three.js r158 loaded via unpkg importmap
+- **3D:** Three.js r158 loaded from unpkg through an import map, pinned with subresource integrity hashes
 - **Overlay rendering:** HTML canvas drawn in screen space, so topo contours and selection boxes stay aligned to the user's view regardless of map rotation or zoom
 
 ## Architecture notes
@@ -52,7 +52,7 @@ By default the server listens on `127.0.0.1` only, with the Flask debugger off. 
 - **The scan is processed once** on upload: read → voxel downsample → ground-filter → 2D elevation grid at 0.10 m resolution → gaussian smooth → PNG heatmap + true-color image. Grid data returns as a flat JSON array (`-1` for no-data cells). All interactive math — selection, grade, volume, wall computation, 3D mesh — runs client-side from that grid.
 - **Retaining wall computation walks the user's drawn rectangle**, not the grid-axis-aligned bounding box of selected cells. Screen-space corners are projected into grid space via the inverse of the view transform; each edge is walked at cell-size steps; ground elevation is sampled one cell outside the edge perpendicular to the edge direction. This keeps the wall prisms aligned to the actual pad regardless of map rotation.
 - **The before/after 3D scene** builds two terrain meshes from the same context region: `before` uses raw elevations, `after` clamps cells inside the drawn rectangle to target elevation and paints them a distinct pad color. Wall prisms are placed per-segment with correct rotation matching the edge direction and shifted outward so the inner wall face sits on the pad boundary. Material opacity is driven directly by a slider for smooth crossfade — no scene rebuild on drag.
-- **No framework** was deliberate — the app has ~1500 lines of JS and a single Flask handler. React/TypeScript would add more ceremony than value at this scale, and the single-file frontend makes it trivial to clone and run.
+- **No framework** was deliberate — the app has about 900 lines of JS and one Flask upload handler. React/TypeScript would add more ceremony than value at this scale, and the single-file frontend makes it trivial to clone and run.
 
 ## Limitations
 
@@ -65,3 +65,5 @@ By default the server listens on `127.0.0.1` only, with the Flask debugger off. 
 ## License
 
 MIT.
+
+Built by [Mark Cheli](https://www.markcheli.com/projects#lidar-grade-explorer).
