@@ -234,6 +234,7 @@ def build_response(elev_rel, rgb, xe, ze):
 
 def _bounded_float(name, default, lo, hi):
     try:
+        # nosemgrep: nan-injection -- NaN/inf are rejected just below (isfinite and range check)
         v = float(request.form.get(name, default))
     except ValueError:
         raise ValueError(f"'{name}' must be a number")
