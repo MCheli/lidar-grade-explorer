@@ -15,7 +15,7 @@ dependencies = [
     "pandas==3.1.2",
     "scipy==1.18.1",
     "pillow==13.0.0",
-    "pye57==0.4.19",
+    "pye57==0.5.0",
 ]
 
 [tool.uv]
